@@ -1,5 +1,5 @@
 {
-  "name": "git-recaped",
+  "name": "git-recapped",
   "private": true,
   "scripts": {
     "build": "tsc --project tsconfig.json && cp index.html dist/index.html && mkdir -p dist/styles && cp styles/index.css dist/styles/index.css"
