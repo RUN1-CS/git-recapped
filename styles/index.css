@@ -1,0 +1,261 @@
+:root {
+  --bg: #fff6e0;
+  --ink: #1a0a33;
+  --mut: #5d5574;
+  --card: #fffdf6;
+  --acc: #2e3cff;
+  --hot: #ff5a1f;
+  --sq: #ebe2c6;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #120f2b;
+    --ink: #f2eeff;
+    --mut: #a8a2c6;
+    --card: #1b1840;
+    --acc: #8d95ff;
+    --hot: #ff7d4a;
+    --sq: #29264f;
+    color-scheme: dark;
+  }
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    17px/1.45 "Bricolage Grotesque",
+    ui-rounded,
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 48px 22px 80px;
+}
+h1 {
+  font-size: clamp(40px, 7vw, 68px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+.intro {
+  color: var(--mut);
+  max-width: 52ch;
+  margin: 14px 0 28px;
+}
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+}
+input,
+select,
+button {
+  font: inherit;
+  font-size: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 12px 16px;
+  background: var(--card);
+  color: var(--ink);
+}
+#user {
+  flex: 1 1 240px;
+}
+button {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 800;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+}
+details {
+  width: 100%;
+  color: var(--mut);
+  font-size: 15px;
+}
+details input {
+  font-size: 15px;
+  padding: 8px 12px;
+  width: min(100%, 420px);
+  margin-top: 8px;
+}
+#status {
+  margin-top: 18px;
+  color: var(--mut);
+  min-height: 1.5em;
+}
+#status.err {
+  color: var(--hot);
+  font-weight: 600;
+}
+#out[hidden] {
+  display: none;
+}
+.head {
+  margin: 44px 0 24px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.head img {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+}
+.head p {
+  color: var(--mut);
+}
+.persona {
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+.tile {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 16px 18px;
+}
+.tile b {
+  display: block;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.tile span {
+  color: var(--mut);
+  font-size: 15px;
+}
+.tile.hot b {
+  color: var(--hot);
+}
+section.box {
+  background: var(--card);
+  border-radius: 22px;
+  padding: 22px;
+  margin-top: 14px;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+.two .box {
+  margin-top: 0;
+}
+.cal-wrap {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.cal {
+  display: grid;
+  grid-template-rows: repeat(7, 12px);
+  grid-auto-flow: column;
+  grid-auto-columns: 12px;
+  gap: 3px;
+}
+.cal i {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--acc) calc(var(--l) * 25%), var(--sq));
+}
+.cal i.x {
+  visibility: hidden;
+}
+.cap {
+  color: var(--mut);
+  font-size: 15px;
+  margin-top: 10px;
+}
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 140px;
+}
+.col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.col span {
+  height: var(--h);
+  min-height: 2px;
+  border-radius: 4px 4px 2px 2px;
+  background: color-mix(in srgb, var(--acc) 40%, var(--sq));
+}
+.col.hi span {
+  background: var(--acc);
+}
+.col small {
+  height: 16px;
+  margin-top: 4px;
+  font-size: 11px;
+  text-align: center;
+  color: var(--mut);
+}
+ol {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: baseline;
+}
+li a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+li a:hover {
+  text-decoration: underline;
+}
+li small {
+  color: var(--mut);
+  margin-left: 6px;
+}
+.notes {
+  color: var(--mut);
+  font-size: 14px;
+  margin-top: 18px;
+}
+.notes li {
+  display: list-item;
+  list-style: disc;
+  margin-left: 18px;
+}

@@ -1,0 +1,10 @@
+{
+  "name": "git-recaped",
+  "private": true,
+  "scripts": {
+    "build": "tsc --project tsconfig.json && cp index.html dist/index.html && mkdir -p dist/styles && cp styles/index.css dist/styles/index.css"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}

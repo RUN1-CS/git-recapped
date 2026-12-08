@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub Year in Review</title>
+    <link rel="stylesheet" href="./styles/index.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main>
+      <h1>Git Recaped</h1>
+      <p class="intro">
+        Commits, pull requests, reviews and lines of code for any public GitHub
+        account. No sign-in needed.
+      </p>
+      <form id="f">
+        <input
+          id="user"
+          placeholder="GitHub username"
+          required
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="GitHub username"
+        />
+        <select id="year" aria-label="Year"></select>
+        <button id="go">Show stats</button>
+        <details>
+          <summary>Optional: add a token for higher rate limits</summary>
+          <input
+            id="token"
+            type="password"
+            placeholder="ghp_… (stays in this browser)"
+            autocomplete="off"
+          />
+        </details>
+      </form>
+      <p id="status" role="status"></p>
+      <div id="out" hidden></div>
+    </main>
+    <script src="./scripts/index.js" defer></script>
+  </body>
+</html>
